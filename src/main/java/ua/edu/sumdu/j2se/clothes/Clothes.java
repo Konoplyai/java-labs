@@ -218,6 +218,25 @@ public class Clothes {
     }
 
     /**
+     * Повертає пораду з догляду за річчю залежно від матеріалу.
+     * @return порада з догляду
+     */
+    public String getCareInstructions() {
+        switch (material) {
+            case WOOL:
+                return "ручне прання при 30°C, сушити на горизонтальній поверхні";
+            case SILK:
+                return "делікатне прання при 30°C, не віджимати";
+            case LEATHER:
+                return "тільки хімчистка";
+            case POLYESTER:
+                return "прання при 30°C, прасувати на низькій температурі";
+            default:
+                return "прання при 40°C";
+        }
+    }
+
+    /**
      * Повертає спільні для всього одягу поля одним рядком.
      * @return поля базового класу
      */
