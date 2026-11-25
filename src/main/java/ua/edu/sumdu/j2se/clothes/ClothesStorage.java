@@ -3,7 +3,7 @@ package ua.edu.sumdu.j2se.clothes;
 import java.io.IOException;
 import java.util.List;
 
-/** Сховище для списку одягу (файл певного формату). */
+/** Сховище товарів магазину (файл певного формату). */
 public interface ClothesStorage {
 
     /**
@@ -13,17 +13,18 @@ public interface ClothesStorage {
     String getFileName();
 
     /**
-     * Зчитує одяг з файлу.
+     * Зчитує товари з файлу і додає їх у магазин методом {@link Store#addNewClothes(Clothes, int)}.
+     * @param store магазин, у який додаються товари
      * @param errors список, у який додаються повідомлення про пропущені записи
-     * @return список прочитаних об'єктів (порожній, якщо файлу немає)
+     * @return кількість прочитаних записів
      * @throws IOException якщо файл не вдалося прочитати
      */
-    List<Clothes> load(List<String> errors) throws IOException;
+    int load(Store store, List<String> errors) throws IOException;
 
     /**
-     * Записує весь список одягу у файл (старий вміст замінюється).
-     * @param items список одягу
+     * Записує всі товари магазину разом з кількістю у файл (старий вміст замінюється).
+     * @param store магазин
      * @throws IOException якщо файл не вдалося записати
      */
-    void save(List<Clothes> items) throws IOException;
+    void save(Store store) throws IOException;
 }
