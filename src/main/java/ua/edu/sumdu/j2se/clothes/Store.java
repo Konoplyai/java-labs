@@ -92,6 +92,16 @@ public class Store {
     }
 
     /**
+     * Повертає новий список усіх товарів, відсортований за назвою (див.
+     * @return відсортований список товарів
+     */
+    public List<Clothes> getSortedClothes() {
+        List<Clothes> sorted = new ArrayList<>(clothes);
+        Collections.sort(sorted);
+        return sorted;
+    }
+
+    /**
      * Повертає кількість різних товарів (позицій).
      * @return кількість позицій
      */
